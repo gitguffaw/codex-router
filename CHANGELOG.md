@@ -4,6 +4,7 @@ Public release history for Codex Router is tracked in the plugin changelog at [p
 
 ## Latest
 
+- [2.5.3](./plugins/codex-router/CHANGELOG.md#253): clear errors for a branch review with no merge base, a command killed by a signal, a failed Git repository check, and an option missing its value.
 - [2.5.2](./plugins/codex-router/CHANGELOG.md#252): remove the automatic Stop-hook review gate and its setup controls while preserving manual review and lifecycle job management.
 - [2.5.1](./plugins/codex-router/CHANGELOG.md#251): startup output is `Codex is ready.` or a failure that blocks Codex. MCP connection failures, launch details, and other non-blocking startup errors stay out of the caller response.
 - [2.5.0](./plugins/codex-router/CHANGELOG.md#250): one launch table for analyze/exec/review/task, `command` as the persisted job kind, `--wait` only on status, and `/review` with focus text errors instead of promoting.

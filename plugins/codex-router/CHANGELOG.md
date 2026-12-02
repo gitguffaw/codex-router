@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 2.5.3
+
+- Say `No merge base between HEAD and <base>. Pass --base <ref> or use --scope working-tree.` when a branch review targets a base that shares no history with HEAD. Other `git merge-base` failures, including an unknown base ref, keep the git diagnostic.
+- Stop reporting a command killed by a signal as a successful exit. `runCommand` keeps the null status, `runCommandChecked` throws, and `binaryAvailable` returns `signal <name>` as its detail.
+- Name the real failure in `ensureGitRepository`. A missing working directory reports `Directory does not exist: <cwd>` instead of `git is not installed`. A spawn error reports `Unable to run git in <cwd>`, and a killed `git rev-parse` reports the command failure. Both used to return an empty repository root.
+- Reject a value option whose next token is `--` or another known option with a `Missing value for --<option>` error. Unknown dashed tokens and inline `--option=value` forms still pass through as values.
+- Keep the runtime passing TypeScript 7 `checkJs` and ESLint 10 recommended rules, and keep the build working on Node 18.18. Plugin inventory tests ignore Finder `.DS_Store` files.
+
 ## 2.5.2
 
 - Remove the automatic Stop-hook review gate, its setup controls, and its stop-time running-job notice. Manual `/codex-router:review` and `/codex-router:adversarial-review` remain available, and SessionStart/SessionEnd lifecycle hooks still manage tracked jobs. The next state write drops obsolete review-gate keys from existing state.
