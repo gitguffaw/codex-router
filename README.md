@@ -6,6 +6,13 @@ Codex Router extends OpenAI's Codex plugin behavior with the `codex-router` comm
 
 Host adapters (Claude Code slash commands and the AGY skill) call the companion CLI at `plugins/codex-router/scripts/codex-companion.mjs`. Structured job and context-pack records are written on disk; there is no separate versioned host-facing JSON-RPC Core API beyond that companion surface and its `--json` outputs.
 
+## What's New In 2.5.3
+
+- A branch review against a base that shares no history with HEAD now says so and points to `--base <ref>` or `--scope working-tree`.
+- Router no longer reads a `git` command or a `codex`, `node`, or `npm` availability check killed by a signal as a success.
+- Git checks name the real problem, such as a working directory that does not exist, instead of `git is not installed`.
+- An option missing its value now errors when the next token is `--` or another known option. It used to take that token as the value.
+
 ## What's New In 2.5.2
 
 - The automatic Stop-hook review gate and its permission prompt are gone. Manual `/codex-router:review` and `/codex-router:adversarial-review` remain available.
